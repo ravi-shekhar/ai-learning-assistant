@@ -1,0 +1,123 @@
+/* Selection indicator styles */
+.learning-assistant-indicator {
+    position: fixed;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 10000;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: indicatorFadeIn 0.3s ease-out;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.learning-assistant-indicator:hover {
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+}
+
+.indicator-content {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.indicator-icon {
+    font-size: 16px;
+}
+
+.indicator-text {
+    white-space: nowrap;
+}
+
+@keyframes indicatorFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(10px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+/* Popup container styles */
+.learning-assistant-popup {
+    position: fixed;
+    z-index: 10001;
+    animation: popupSlideIn 0.3s ease-out;
+}
+
+.learning-assistant-popup iframe {
+    display: block;
+}
+
+@keyframes popupSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Ensure popup doesn't interfere with page content */
+.learning-assistant-popup * {
+    box-sizing: border-box;
+}
+
+/* Hide scrollbars on body when popup is active */
+body.learning-assistant-active {
+    overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .learning-assistant-popup iframe {
+        width: calc(100vw - 20px) !important;
+        height: calc(100vh - 40px) !important;
+        max-width: 400px;
+        max-height: 600px;
+    }
+    
+    .learning-assistant-indicator {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+/* Accessibility improvements */
+.learning-assistant-indicator:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .learning-assistant-indicator {
+        background: #000;
+        color: #fff;
+        border: 2px solid #fff;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .learning-assistant-indicator,
+    .learning-assistant-popup {
+        animation: none;
+    }
+    
+    .learning-assistant-indicator:hover {
+        transform: translateX(-50%);
+    }
+}

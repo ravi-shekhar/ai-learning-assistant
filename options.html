@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Learning Assistant - Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <h1>AI Learning Assistant</h1>
+                </div>
+                <p class="subtitle">Configure your AI-powered learning companion</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- API Key Configuration Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🔑 Google Gemini API Configuration</h2>
+                    <p>Configure your Google Gemini API key to enable AI-powered video recommendations and summaries.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apiKey" class="label">API Key</label>
+                    <div class="input-group">
+                        <input 
+                            type="password" 
+                            id="apiKey" 
+                            class="input" 
+                            placeholder="Enter your Google Gemini API key..."
+                            autocomplete="off"
+                        >
+                        <button type="button" id="toggleApiKey" class="toggle-btn" title="Show/Hide API Key">
+                            👁️
+                        </button>
+                    </div>
+                    <div class="input-help">
+                        <p>Your API key is stored locally and never shared with third parties.</p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button id="saveBtn" class="btn btn-primary">
+                        💾 Save Configuration
+                    </button>
+                    <button id="testBtn" class="btn btn-secondary">
+                        🧪 Test API Key
+                    </button>
+                    <button id="clearBtn" class="btn btn-danger">
+                        🗑️ Clear API Key
+                    </button>
+                </div>
+
+                <div id="statusMessage" class="status-message hidden">
+                    <div class="status-content">
+                        <span id="statusIcon" class="status-icon"></span>
+                        <span id="statusText" class="status-text"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Get API Key Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>📋 How to Get Your Google Gemini API Key</h2>
+                    <p>Follow these steps to obtain your free Google Gemini API key:</p>
+                </div>
+
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Visit Google AI Studio</h3>
+                            <p>Go to <a href="https://makersuite.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> and sign in with your Google account.</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Create an API Key</h3>
+                            <p>Click "Create API Key" and select a Google Cloud project (or create a new one).</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Copy Your Key</h3>
+                            <p>Copy the generated API key and paste it in the field above. Keep it secure!</p>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Test and Save</h3>
+                            <p>Use the "Test API Key" button to verify it works, then save your configuration.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Usage Guide Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🚀 How to Use the Extension</h2>
+                    <p>Get the most out of your AI-powered learning assistant:</p>
+                </div>
+
+                <div class="usage-grid">
+                    <div class="usage-item">
+                        <div class="usage-icon">🖱️</div>
+                        <h3>Select Text</h3>
+                        <p>Highlight any text on a webpage that you want to learn about.</p>
+                    </div>
+
+                    <div class="usage-item">
+                        <div class="usage-icon">🧠</div>
+                        <h3>Click to Learn</h3>
+                        <p>Click the learning indicator that appears to get AI recommendations.</p>
+                    </div>
+
+                    <div class="usage-item">
+                        <div class="usage-icon">📺</div>
+                        <h3>Watch Videos</h3>
+                        <p>Browse the top 5 YouTube videos recommended for your topic.</p>
+                    </div>
+
+                    <div class="usage-item">
+                        <div class="usage-icon">📋</div>
+                        <h3>Get Summaries</h3>
+                        <p>Click "Get AI Summary" for detailed explanations and resources.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Privacy Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2>🔒 Privacy & Security</h2>
+                </div>
+
+                <div class="privacy-info">
+                    <div class="privacy-item">
+                        <span class="privacy-icon">🔐</span>
+                        <div>
+                            <h4>Local Storage</h4>
+                            <p>Your API key is stored locally in your browser and never transmitted to our servers.</p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-item">
+                        <span class="privacy-icon">🌐</span>
+                        <div>
+                            <h4>Direct API Calls</h4>
+                            <p>The extension communicates directly with Google's Gemini API - no intermediary servers.</p>
+                        </div>
+                    </div>
+
+                    <div class="privacy-item">
+                        <span class="privacy-icon">📊</span>
+                        <div>
+                            <h4>No Tracking</h4>
+                            <p>We don't collect, store, or analyze your usage data or selected text.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 AI Learning Assistant. Made with ❤️ for learners everywhere.</p>
+        </footer>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

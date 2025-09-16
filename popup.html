@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Assistant</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div id="learning-assistant" class="assistant-container">
+        <!-- Header with drag handle and controls -->
+        <div id="header" class="header">
+            <div class="drag-handle" id="dragHandle">
+                <div class="drag-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <h2 class="title">🧠 Learning Assistant</h2>
+            <div class="controls">
+                <button id="minimizeBtn" class="control-btn" title="Minimize">−</button>
+                <button id="closeBtn" class="control-btn close" title="Close">×</button>
+            </div>
+        </div>
+
+        <!-- Main content area -->
+        <div id="content" class="content">
+            <!-- Loading state -->
+            <div id="loadingState" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>Getting your comprehensive learning guide...</p>
+            </div>
+
+            <!-- Default state when no text selected -->
+            <div id="defaultState" class="default-state">
+                <div class="icon">📚</div>
+                <h3>Select text to learn!</h3>
+                <p>Highlight any text on this page to get YouTube recommendations and AI-powered summaries.</p>
+                <button id="settingsBtn" class="settings-btn">⚙️ Configure API Key</button>
+            </div>
+
+            <!-- Results state -->
+            <div id="resultsState" class="results-state hidden">
+                <div class="selected-topic">
+                    <span class="topic-label">Learning about:</span>
+                    <span id="selectedTopic" class="topic-text"></span>
+                </div>
+
+                <!-- Comprehensive Learning Content -->
+                <div id="videosList" class="comprehensive-content">
+                    <!-- All learning content will be populated here -->
+                </div>
+            </div>
+
+            <!-- Error state -->
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">⚠️</div>
+                <h3>Something went wrong</h3>
+                <p id="errorMessage">Please try again or check your API key configuration.</p>
+                <button id="retryBtn" class="action-btn primary">🔄 Retry</button>
+                <button id="configureBtn" class="action-btn secondary">⚙️ Configure</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span class="powered-by">Powered by Google Gemini AI</span>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
